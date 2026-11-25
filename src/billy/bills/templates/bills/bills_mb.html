@@ -1,0 +1,121 @@
+{% extends "bills/base.html" %}
+{% block content %}
+{% load static %}
+
+<head>
+	<title>Monthly Breakdown</title>
+</head>
+
+<body>
+	<h1>Monthly Breakdown</h1>
+	<!-- Smooth scroll to bottom of page -->
+	<a class="section1" href="#">Scroll to bottom</a>
+	<br>
+
+	<!-- Start of 2nd plot, need to make sure canvas name = chart name & is different from previous chart -->
+	<div class="myChart">
+		<div class="mychart">
+			<div class="mychart">
+				<canvas id="myChartline" class="canvas"></canvas>
+				<script>
+					var ctx = document.getElementById('myChartline').getContext('2d');
+					var myChartline = new Chart(ctx, {
+						type: 'line',
+						data: {
+							labels: [{% for m in mb %} '{{ m.month|date:"M - Y"}}',{% endfor %}],
+					datasets: [{
+						label: 'Monthly Breakdown',
+						data: [{% for m in mb %} {{m.sums}}, {% endfor %}],
+						axis: 'y',
+							fill: false,
+								backgroundColor: [
+									'rgba(255, 99, 132, 1)',
+									'rgba(54, 162, 235, 1)',
+									'rgba(255, 206, 86, 1)',
+									'rgba(75, 192, 192, 1)',
+									'rgba(153, 102, 255, 1)',
+									'rgba(255, 159, 64, 1)',
+									'rgba(255, 99, 132, 1)',
+									'rgba(54, 162, 235, 1)',
+									'rgba(255, 206, 86, 1)',
+									'rgba(75, 192, 192, 1)',
+									'rgba(153, 102, 255, 1)',
+									'rgba(255, 159, 64, 1)',
+									'rgba(255, 99, 132, 1)',
+									'rgba(54, 162, 235, 1)',
+									'rgba(255, 206, 86, 1)',
+									'rgba(75, 192, 192, 1)',
+									'rgba(153, 102, 255, 1)',
+									'rgba(255, 159, 64, 1)',
+									'rgba(255, 99, 132, 1)',
+									'rgba(54, 162, 235, 1)',
+									'rgba(255, 206, 86, 1)',
+									'rgba(75, 192, 192, 1)',
+									'rgba(153, 102, 255, 1)',
+									'rgba(255, 159, 64, 1)'
+								],
+									borderColor: [
+										'rgba(255, 99, 132, 1)',
+										'rgba(54, 162, 235, 1)',
+										'rgba(255, 206, 86, 1)',
+										'rgba(75, 192, 192, 1)',
+										'rgba(153, 102, 255, 1)',
+										'rgba(255, 159, 64, 1)',
+										'rgba(255, 99, 132, 1)',
+										'rgba(54, 162, 235, 1)',
+										'rgba(255, 206, 86, 1)',
+										'rgba(75, 192, 192, 1)',
+										'rgba(153, 102, 255, 1)',
+										'rgba(255, 159, 64, 1)',
+										'rgba(255, 99, 132, 1)',
+										'rgba(54, 162, 235, 1)',
+										'rgba(255, 206, 86, 1)',
+										'rgba(75, 192, 192, 1)',
+										'rgba(153, 102, 255, 1)',
+										'rgba(255, 159, 64, 1)',
+										'rgba(255, 99, 132, 1)',
+										'rgba(54, 162, 235, 1)',
+										'rgba(255, 206, 86, 1)',
+										'rgba(75, 192, 192, 1)',
+										'rgba(153, 102, 255, 1)',
+										'rgba(255, 159, 64, 1)'
+									],
+										borderWidth: 1
+                            }]
+                            }});
+				</script>
+			</div>
+		</div>
+	</div>
+
+	<br>
+
+	<div class="table-responsive">
+		<table class="table">
+			<tr>
+				<th class="thead">Month</th>
+				<th>Amount Paid</th>
+			</tr>
+			{% for m in mb %}
+			<tr>
+				<td>{{m.month|date:"M-Y"}}</td>
+				<td>${{m.sums|floatformat:2}}</td>
+			</tr>
+			{% endfor %}
+		</table>
+	</div>
+	<br>
+	<br>
+	<div>
+		<!-- Link to home page -->
+		<a class="btn" href="{% url 'bills/home.html' %}">To Home page.</a>
+		<!-- Link to averages page -->
+		<a class="btn" href="{% url 'bills_avg' %}">To Monthly Averages page.</a>
+		<!--This js script is if we are at the bottom of the page and want to easily scrool to the top-->
+		<a class="section2" href="#">Scroll to top</a>
+	</div>
+
+	<!-- Smooth scroll js -->
+	<script src="{% static 'bills/smooth-scroll.js' %}"></script>
+
+	{% endblock content %}

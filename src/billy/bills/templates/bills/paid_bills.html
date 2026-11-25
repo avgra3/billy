@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Dashboard with Flexmonster</title>
+	<script src="https://cdn.flexmonster.com/flexmonster.js"></script>
+	<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+	<link rel="stylesheet" href="https://cdn.flexmonster.com/demo.css">
+	<link rel="stylesheet" type="text/css" href='bills/fleximonster.css' media="screen" />
+
+</head>
+
+<body>
+	<div id="pivot-table-container" data-url="{% url 'pivot_data' %}"></div>
+	<div id="pivot-chart-container"></div>
+	{% load static %}
+
+	<script src="{% static 'bills/fleximonster.js' %}"></script>
+</body>
+
+</html>

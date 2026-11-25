@@ -1,3 +1,4 @@
+.ONESHELL:
 .PHONY: lint check test
 lint:
 	uv run --dev ruff format
@@ -10,6 +11,9 @@ type: check
 
 # Django Specific stuff
 runserver: type
+	# cd src
 	uv run src/billy/manage.py runserver
-migrate:
+migrate: makemigrations
 	uv run src/billy/manage.py migrate
+makemigrations:
+	uv run src/billy/manage.py makemigrations
