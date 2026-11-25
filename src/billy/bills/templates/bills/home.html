@@ -10,13 +10,13 @@
 		<table class="table">
 			<tr>
 				<th>Bill ID#</th>
-				<th>Total Paid</th>
+				<th>Total Owed</th>
 				<th>Notes</th>
 			</tr>
 			{% for up in unpaid %}
 			<tr>
-				<td><a class="btn" href="{% url 'bill-paid-update' up.paidID %}">{{up.billID}}</a></td>
-				<td>${{up.totalPaid|floatformat:2}}</td>
+				<td><a class="btn" href="{% url 'bill_paid_update' up.id %}">{{up.id}}</a></td>
+				<td>${{up.total|floatformat:2}}</td>
 				<td>{{up.notes}}</td>
 			</tr>
 			{% endfor %}
@@ -38,7 +38,7 @@
 	<br>
 	{% if paid.count > 0 %}
 	<div class="table-responsive">
-		<h2 style="text-align:center">Previous 5 Bills</h2>
+		<h2 style="text-align:center">Previous 5 Paid Bills</h2>
 		<table class="table">
 			<tr>
 				<th>Bill ID</th>
@@ -46,8 +46,8 @@
 			</tr>
 			{% for p in paid %}
 			<tr>
-				<td>{{p.billID}}</td>
-				<td>${{p.totalPaid}}</td>
+				<td>{{p.id}}</td>
+				<td>${{p.total}}</td>
 			</tr>
 			{% endfor %}
 		</table>
@@ -57,7 +57,7 @@
 	<br>
 
 	<div class="table-responsive">
-		<h2 style="text-align:center">Average Bill Amount</h2>
+		<h2 style="text-align:center">Average Billed Amount</h2>
 		<table class="table">
 			<tr>
 				<th>Biller</th>
@@ -65,7 +65,7 @@
 			</tr>
 			{% for a in combinedAvg %}
 			<tr>
-				<td>{{a.carrierName}}</td>
+				<td>{{a.carrier_id}}</td>
 				<td>${{a.avgCarrierAmount}}</td>
 			</tr>
 			{% endfor %}

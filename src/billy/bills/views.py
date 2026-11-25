@@ -59,7 +59,7 @@ def homepage(request):
     )
     # unpaid_total = 10
     # Show previous 5 bills
-    paid = Bill.objects.all().select_related("id").order_by("-paid_date")[:5]
+    paid = Bill.objects.all().order_by("-paid_date")[:5]
 
     # Group by, average each carrier type
     averages = (
