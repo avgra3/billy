@@ -1,0 +1,12 @@
+CARRIER_NAME: str = "Super Fast ISP"
+CARRIER_ACCOUNT_NUMBER: str = "1234567890"
+
+PRODUCT_NAME: str = "Super duper exabit speed"
+
+DATE_BILLED: str = "2026-01-01"
+DUE_DATE: str = "2026-01-01"
+
+CHARGE_AMOUNT = 100
+ANCILLARY_FEES = 12
+TAXES = 9
+CREDIT = 12

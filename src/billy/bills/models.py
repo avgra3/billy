@@ -8,7 +8,7 @@ from django.db import models
 class Carrier(models.Model):
     objects: models.Manager = models.Manager()
 
-    carrier_id = models.AutoField(primary_key=True, editable=False)
+    id = models.AutoField(primary_key=True, editable=False)
     carrier_name = models.CharField(max_length=120)
     carrier_account_number = models.CharField(max_length=120)
     create_date = models.DateTimeField(auto_now=True)
@@ -24,7 +24,7 @@ class Carrier(models.Model):
 class Product(models.Model):
     objects: models.Manager = models.Manager()
 
-    product_id = models.AutoField(primary_key=True, editable=False)
+    id = models.AutoField(primary_key=True, editable=False)
     product_name = models.CharField(max_length=120)
     create_date = models.DateTimeField(auto_now=True)
     modified_data = models.DateTimeField(auto_now_add=True)
@@ -39,12 +39,12 @@ class Product(models.Model):
 class Bill(models.Model):
     objects: models.Manager = models.Manager()
 
-    bill_id = models.IntegerField(
+    id = models.IntegerField(
         primary_key=True,
         validators=[MinValueValidator(1), MaxValueValidator(10000)],
         editable=False,
     )
-    carrier_id = models.ForeignKey(
+    carrier = models.ForeignKey(
         Carrier, on_delete=models.CASCADE, verbose_name="Related Carrier"
     )
     date_billed = models.DateField(verbose_name="Billed Date")
@@ -52,7 +52,7 @@ class Bill(models.Model):
         due_date: date
     else:
         due_date = models.DateField(verbose_name="Due Date")
-    product_id = models.ForeignKey(
+    product = models.ForeignKey(
         Product, on_delete=models.CASCADE, verbose_name="Related Product"
     )
     charge_amount = models.DecimalField(max_digits=65, decimal_places=2)
@@ -70,7 +70,7 @@ class Bill(models.Model):
         db_persist=True,
     )
     notes = models.CharField(max_length=120, default="N/A", verbose_name="Notes")
-    paid_date = models.DateField(verbose_name="Paid Date")
+    paid_date = models.DateField(verbose_name="Paid Date", null=True, default=None)
     paid_status = models.GeneratedField(
         expression=models.ExpressionWrapper(
             expression=models.Q(paid_date__isnull=False),
@@ -88,7 +88,13 @@ class Bill(models.Model):
 
     def __str__(self):
         date = self.due_date.strftime("%b %y")
-        return f"{self.carrier_id} - {date}"
+        carrier = (
+            Carrier.objects.filter(id=self.carrier_id)
+            .values("carrier_name", "carrier_account_number")
+            .get()
+        )
+
+        return f"{carrier.get('carrier_name', '')} - {carrier.get('carrier_account_number', '')} - {date}"
 
     class Meta:
         ordering = ["due_date", "paid_date", "total"]
