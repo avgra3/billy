@@ -50,7 +50,7 @@ def homepage(request):
     unpaid = (
         Bill.objects.all()
         .filter(paid_status=0)
-        .values("bill_id", "carrier_id", "total", "notes")
+        .values("id", "carrier_id", "total", "notes")
     )
 
     # Shows summed amount for total due
@@ -59,7 +59,7 @@ def homepage(request):
     )
     # unpaid_total = 10
     # Show previous 5 bills
-    paid = Bill.objects.all().select_related("bill_id").order_by("-paid_date")[:5]
+    paid = Bill.objects.all().select_related("id").order_by("-paid_date")[:5]
 
     # Group by, average each carrier type
     averages = (
@@ -75,8 +75,8 @@ def homepage(request):
     )
 
     carriers = (
-        Carrier.objects.values("carrier_id", "carrier_name")
-        .annotate(Carrier_id=F("carrier_id"))
+        Carrier.objects.values("id", "carrier_name")
+        .annotate(Carrier_id=F("id"))
         .values("Carrier_id", "carrier_name")
     )
 
@@ -145,8 +145,8 @@ def AverageBillPaidView(request):
     )
 
     carriers = (
-        Carrier.objects.values("carrier_id", "carrier_name")
-        .annotate(Carrier_ID=F("carrier_id"))
+        Carrier.objects.values("id", "carrier_name")
+        .annotate(Carrier_ID=F("id"))
         .values("Carrier_ID", "carrier_name")
     )
 

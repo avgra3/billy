@@ -9,11 +9,11 @@ type: check
 	uv run --dev ty check
 
 # Django Specific stuff
-runserver: type
+runserver: test
 	uv run src/billy/manage.py runserver
 migrate: makemigrations
 	uv run src/billy/manage.py migrate
-makemigrations:
+makemigrations: test
 	uv run src/billy/manage.py makemigrations
 test: type
 	uv run src/billy/manage.py test src/billy/*/tests --verbosity 3 --keepdb
