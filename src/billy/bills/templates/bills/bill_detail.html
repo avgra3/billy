@@ -1,0 +1,46 @@
+{% extends "bills/base.html" %}
+{% block content %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load l10n %}
+
+<h1>All Bills</h1>
+<br>
+<div class="row">
+	<div class="col-md">
+		<div class="card card-body">
+			<table class="table">
+				<tr>
+					<th>Billing Info</th>
+					<th>Carrier Name</th>
+					<th>Product Name</th>
+					<th>Notes</th>
+					<th>Paid</th>
+					<th>Charge Amount<th>
+					<th>Ancillary Fees<th>
+					<th>Taxes<th>
+					<th>Credits<th>
+					<th>Total Paid</th>
+					<th>Date Billed</th>
+					<th>Paid Date</th>
+				</tr>
+
+				<tr>
+					<td>{{ bill.id|unlocalize }}</td>
+					<td>{{ bill.carrier_id }}</td>
+					<td>{{ bill.product_id }}</td>
+					<td>{{ bill.notes }}</td>
+					<td>{{ bill.paid_status }}</td>
+					<td>{{ bill.charge_amount }}</td>
+					<td>{{ bill.ancillary_fees }}</td>
+					<td>{{ bill.taxes }}</td>
+					<td>{{ bill.credit }}</td>
+					<td>{{ bill.total }}</td>
+					<td>{{ bill.date_billed }}</td>
+					<td>{{ bill.paid_date }}</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</div>
+{% endblock content %}

@@ -239,7 +239,11 @@ class BillListView(ListView):
 """ Paying unpaid bills """
 
 
-class paidBillDetailView(LoginRequiredMixin, DetailView):
+# LoginRequiredMixin,
+class paidBillDetailView(DetailView):
+    # login_url = "/login/"
+    redirect_field_name = "redirect_to"
+
     model = Bill
     fields = "__all__"
 
@@ -247,7 +251,7 @@ class paidBillDetailView(LoginRequiredMixin, DetailView):
 class paidBillUpdateView(LoginRequiredMixin, UpdateView):
     form_class = UpdateBillForm
     template_name = "bills/bill_form.html"
-    login_url = "/login/"
+    # login_url = "/login/"
     model = Bill
     success_url = reverse_lazy("bills/home.html")
 
