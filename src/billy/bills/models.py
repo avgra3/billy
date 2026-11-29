@@ -41,7 +41,7 @@ class Bill(models.Model):
 
     id = models.IntegerField(
         primary_key=True,
-        validators=[MinValueValidator(1), MaxValueValidator(10000)],
+        # validators=[MinValueValidator(1), MaxValueValidator(10000)],
         editable=False,
     )
     carrier = models.ForeignKey(
