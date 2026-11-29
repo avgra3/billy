@@ -1,5 +1,6 @@
 {% extends "bills/base.html" %}
 {% block content %}
+{% load l10n %}
 <!-- The below shows all pending bills and if there is no pending bills, it will show a message -->
 
 {% if unpaid.count > 0 %}
@@ -15,7 +16,7 @@
 			</tr>
 			{% for up in unpaid %}
 			<tr>
-				<td><a class="btn" href="{% url 'bill_paid_update' up.id %}">{{up.id}}</a></td>
+				<td><a class="btn" href="{% url 'bill_paid_update' up.id %}">{{up.id|unlocalize}}</a></td>
 				<td>${{up.total|floatformat:2}}</td>
 				<td>{{up.notes}}</td>
 			</tr>
@@ -46,7 +47,11 @@
 			</tr>
 			{% for p in paid %}
 			<tr>
-				<td>{{p.id}}</td>
+				<td>
+					<a class="btn" href="{% url 'paid_bill_detail' p.id %}">
+						{{p.id|unlocalize}}
+					</a>
+				</td>
 				<td>${{p.total}}</td>
 			</tr>
 			{% endfor %}

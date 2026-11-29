@@ -20,10 +20,13 @@
 		</tr>
 		{% for bill in bills %}
 		<tr>
-			<td><a class="btn" href="{% url 'bill-paid-update' bill.paidID %}">{{bill.paidID}}</a></td>
-			<td>{{bill.paidDate}}</td>
+			<td>
+				<a class="btn" href="{% url 'paid_bill_detail' bill.id %}">
+					{{bill.id}}
+				</a></td>
+			<td>{{bill.paid_date}}</td>
 			<td>{{bill.notes}}</td>
-			<td>${{bill.totalPaid|floatformat:2}}</td>
+			<td>${{bill.total|floatformat:2}}</td>
 		</tr>
 		{% endfor %}
 	</table>
