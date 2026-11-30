@@ -9,6 +9,8 @@ type: check
 	uv run --dev ty check
 
 # Django Specific stuff
+collectstatic: test
+	uv run src/billy/manage.py collectstatic
 runserver: test
 	uv run src/billy/manage.py runserver
 migrate: makemigrations
