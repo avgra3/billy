@@ -1,8 +1,20 @@
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.auth.models import User
 from django.core import serializers
-from django.db.models import Avg, Case, Count, F, Func, Q, Sum, When
-from django.db.models.functions import Extract, TruncMonth
+from django.db.models import (
+    Avg,
+    Case,
+    Count,
+    DecimalField,
+    ExpressionWrapper,
+    F,
+    FloatField,
+    Func,
+    Q,
+    Sum,
+    When,
+)
+from django.db.models.functions import Cast, Extract, TruncMonth
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
@@ -63,50 +75,22 @@ def homepage(request):
 
     # Group by, average each carrier type
     averages = (
-        Bill.objects.select_related("carrier_id")
-        .values("carrier_id")
-        .annotate(
-            avgCarrierAmount=Round(
-                Avg(F("charge_amount") + F("ancillary_fees") + F("taxes"))
-            )
-        )
-        .order_by("carrier_id")
-        .values("carrier_id", "avgCarrierAmount")
+        Bill.objects.values("carrier__carrier_name")
+        .annotate(avgCarrierAmount=Avg("total"))
+        .order_by()
     )
-
-    carriers = (
-        Carrier.objects.values("id", "carrier_name")
-        .annotate(Carrier_id=F("id"))
-        .values("Carrier_id", "carrier_name")
-    )
-
-    averages_dict = list(averages)
-    carriers_dict = list(carriers)
-
-    # Creates a list of dictionaries which combines the Averages and Carriers queries
-    combined = []
-    for i in range(len(averages_dict)):
-        combined.append(averages_dict[i] | carriers_dict[i])
-        print(combined)
 
     # Total average amount
-    averages_total = (
-        Bill.objects.values("carrier_id")
-        .annotate(
-            avgCarrierAmount=Round(
-                Avg(F("charge_amount") + F("ancillary_fees") + F("taxes"))
-            )
-        )
-        .aggregate(Sum("avgCarrierAmount"))
+    averages_total = averages.aggregate(
+        total_of_averages=Sum("avgCarrierAmount", default=0)
     )
 
     context = {
         "unpaid": unpaid,
         "paid": paid,
         "unpaid_total": unpaid_total,
-        "averages": averages,
         "averages_total": averages_total,
-        "combinedAvg": combined,
+        "combinedAvg": averages,
     }
     return render(request, "bills/home.html", context=context)
 

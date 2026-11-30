@@ -61,7 +61,7 @@
 	<br>
 
 	<div class="table-responsive">
-		<h2 style="text-align:center">Average Billed Amount</h2>
+		<h2 style="text-align:center">Average Billed Amount Per Biller</h2>
 		<table class="table">
 			<tr>
 				<th>Biller</th>
@@ -69,13 +69,13 @@
 			</tr>
 			{% for a in combinedAvg %}
 			<tr>
-				<td>{{a.carrier_id}}</td>
-				<td>${{a.avgCarrierAmount}}</td>
+				<td>{{ a.carrier__carrier_name }}</td>
+				<td>${{ a.avgCarrierAmount|floatformat:2 }}</td>
 			</tr>
 			{% endfor %}
 			<tr>
-				<td>Total Average bill amount 👉🏽</td>
-				<td>${{averages_total.avgCarrierAmount__sum}}</td>
+				<td>Total 👉🏽</td>
+				<td>${{ averages_total.total_of_averages|floatformat:2 }}</td>
 				<td>👈🏽</td>
 			</tr>
 		</table>
