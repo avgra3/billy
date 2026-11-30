@@ -4,6 +4,11 @@ from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
+from billy.bills.management.commands.randomizer import (
+    generate_bill_info,
+    generate_carriers_info,
+    generate_products_info,
+)
 from billy.bills.models import Bill, Carrier, Product
 from billy.bills.tests.constants import (
     ANCILLARY_FEES,
@@ -32,22 +37,31 @@ class Command(BaseCommand):
             User.objects.create_superuser("admin", "admin@example.com", "admin")
             self.stdout.write(self.style.SUCCESS("Created superuser: admin/admin"))
 
-        # Seed relational models idempotently
-        carrier, _ = Carrier.objects.get_or_create(
-            carrier_name=CARRIER_NAME, carrier_account_number=CARRIER_ACCOUNT_NUMBER
-        )
-        product, _ = Product.objects.get_or_create(product_name=PRODUCT_NAME)
-        Bill.objects.get_or_create(
-            id=1001,
-            defaults={
-                "carrier": carrier,
-                "product": product,
-                "date_billed": datetime.strptime(DATE_BILLED, "%Y-%m-%d"),
-                "due_date": datetime.strptime(DUE_DATE, "%Y-%m-%d"),
-                "charge_amount": CHARGE_AMOUNT,
-                "ancillary_fees": ANCILLARY_FEES,
-                "taxes": TAXES,
-                "credit": CREDIT,
-            },
-        )
+        # Generate data
+        carriers = generate_carriers_info()
+        products = generate_products_info()
+        bills = generate_bill_info(carriers=carriers, products=products)
+        for i, bill in enumerate(bills):
+            carrier, _ = Carrier.objects.get_or_create(
+                carrier_name=bill["carrier"]["carrier_names"],
+                carrier_account_number=bill["carrier"]["carrier_account_numbers"],
+            )
+            product, _ = Product.objects.get_or_create(
+                product_name=bill["product"]["product_name"],
+            )
+            Bill.objects.get_or_create(
+                id=i,
+                defaults={
+                    "carrier": carrier,
+                    "product": product,
+                    "date_billed": bill["date_billed"],
+                    "due_date": bill["due_date"],
+                    "charge_amount": bill["charges"],
+                    "ancillary_fees": bill["ancillary_fees"],
+                    "taxes": bill["taxes"],
+                    "credit": bill["credits"],
+                    "paid_date": bill["paid_date"],
+                },
+            )
+
         self.stdout.write(self.style.SUCCESS("Database seeding complete!"))
