@@ -2,6 +2,7 @@
 {% block content %}
 {% load l10n %}
 <!-- The below shows all pending bills and if there is no pending bills, it will show a message -->
+<h3>BASE_DIR => {{ dir.dir }}</h3>
 
 {% if unpaid.count > 0 %}
 <div class="table-responsive">
