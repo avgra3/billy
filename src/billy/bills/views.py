@@ -27,7 +27,6 @@ from billy.bills.forms import (
 
 # Models created
 from billy.bills.models import Bill, Carrier, Product
-from billy.config.settings import BASE_DIR
 
 
 # Class to have output rounded, used for averages
@@ -108,8 +107,6 @@ def homepage(request):
         "averages": averages,
         "averages_total": averages_total,
         "combinedAvg": combined,
-        # for debug
-        "dir": {"dir": BASE_DIR},
     }
     return render(request, "bills/home.html", context=context)
 
