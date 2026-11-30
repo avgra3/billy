@@ -115,48 +115,20 @@ def homepage(request):
 def AverageBillPaidView(request):
     # Get the running average billed amount for all bills
     runningAvg = (
-        Bill.objects.values("carrier_id")
-        .annotate(
-            avgCarrierAmount=Round(
-                Avg(F("charge_amount") + F("ancillary_fees") + F("taxes"))
-            )
-        )
-        .aggregate(totalavgCarrierAmount=Sum("avgCarrierAmount"))
+        Bill.objects.values("due_date")
+        .annotate(monthly_totals=Sum("total"))
+        .order_by()
+        .aggregate(average_bill_amount=Avg("monthly_totals"))
     )
 
-    # We want to get the average cost for each carrier/utility, by year and month
     monthlyAvg = (
-        Bill.objects.select_related("related bill", "related carrier")
-        .prefetch_related("related bill", "related carrier")
+        Bill.objects.values("due_date", "total", "carrier__carrier_name")
         .annotate(month=TruncMonth("due_date"))
-        .values("month", "carrier_id")
-        .annotate(
-            avgCarrierAmount=Round(
-                Avg(
-                    F("charge_amount")
-                    + F("credit")
-                    + F("ancillary_fees")
-                    + F("charge_amount")
-                )
-            )
-        )
-        .values("month", "avgCarrierAmount", "carrier_id")
-        .order_by("month", "carrier_id")
+        .values("month", "carrier__carrier_name")
+        .annotate(avgCarrierAmount=Round(Avg(F("total"))))
+        .values("month", "avgCarrierAmount", "carrier__carrier_name")
+        .order_by("due_date", "carrier_id")
     )
-
-    carriers = (
-        Carrier.objects.values("id", "carrier_name")
-        .annotate(Carrier_ID=F("id"))
-        .values("Carrier_ID", "carrier_name")
-    )
-
-    monthlyAvg_dict = list(monthlyAvg)
-    carriers_dict = list(carriers)
-
-    # Creates a list of dictionaries which combines the Averages and Carriers queries
-    monthlyAvg = []
-    for i in range(len(monthlyAvg_dict)):
-        monthlyAvg.append(monthlyAvg_dict[i] | carriers_dict[i % len(carriers_dict)])
 
     # Combines the two items we want to show in view
     context = {"runningAvg": runningAvg, "monthlyAvg": monthlyAvg}

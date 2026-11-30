@@ -7,7 +7,9 @@
 </head>
 
 <body>
-	<h1>Running Average: ${{runningAvg.totalavgCarrierAmount|floatformat:2}}</h1>
+	<h1>
+		Running Monthly Average: ${{runningAvg.average_bill_amount|floatformat:2}}
+	</h1>
 
 	<!-- Smooth scroll to bottom of page -->
 	<a class="section1" href="#">Scroll to bottom</a>
@@ -28,7 +30,7 @@
 			{% for car in monthlyAvg %}
 			<tr>
 				<td>{{car.month|date:"M-Y"}}</td>
-				<td>{{car.carrierName}}</td>
+				<td>{{car.carrier__carrier_name}}</td>
 				<td>${{car.avgCarrierAmount|floatformat:2}}</td>
 			</tr>
 			{% endfor %}
