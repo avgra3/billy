@@ -68,7 +68,7 @@ def generate_bill_info(
     START_DATE: date = date(2020, 1, 1)
     END_DATE: date = date(2026, 12, 31)
     MIN_FLOAT: float = -100.00
-    MAX_FLOAT: float = 1_000_000.00
+    MAX_FLOAT: float = 2_000.00
 
     out: list[BillType] = []
     for _ in range(MAX_ITEMS):
