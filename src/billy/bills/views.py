@@ -142,7 +142,7 @@ def AverageBillPaidView(request):
 # Create a view that summarizes the bills table
 def MonthlyBreakdownListView(request):
     # Will return a grouped breakdown for each month
-    context = (
+    mb = (
         Bill.objects.annotate(month=TruncMonth("paid_date"))
         .values("month")
         .annotate(sums=Sum("total"))
@@ -151,7 +151,9 @@ def MonthlyBreakdownListView(request):
     )
 
     return render(
-        request=request, template_name="bills/bills_mb.html", context={"mb": context}
+        request=request,
+        template_name="bills/bills_mb.html",
+        context={"mb": mb},
     )
 
 

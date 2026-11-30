@@ -1,6 +1,7 @@
 {% extends "bills/base.html" %}
 {% block content %}
 {% load static %}
+{% load l10n %}
 
 <head>
 	<title>Monthly Breakdown</title>
@@ -25,7 +26,7 @@
 							labels: [{% for m in mb %} '{{ m.month|date:"M - Y"}}',{% endfor %}],
 					datasets: [{
 						label: 'Monthly Breakdown',
-						data: [{% for m in mb %} {{m.sums}}, {% endfor %}],
+						data: [{% for m in mb %}{{ m.sums|unlocalize }}{% if not forloop.last %}, {% endif %}{% endfor %}],
 						axis: 'y',
 							fill: false,
 								backgroundColor: [
