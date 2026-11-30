@@ -21,3 +21,6 @@ local_settings.py
 
 # Db stuff
 *.sqlite3
+
+# Django Static dir
+static/
